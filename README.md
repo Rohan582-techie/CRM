@@ -82,7 +82,6 @@ npm start
 
 ## Project Live URL
 - Frontend: https://customer-relationship-mgmt.netlify.app/
-- Backend API: https://crm-backend-hdiu.onrender.com/api
 
 ## Deployment
 
