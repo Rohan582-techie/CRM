@@ -80,9 +80,8 @@ npm start
 - Backend API: `http://localhost:8080/api`
 - Frontend: `http://localhost:4200/`
 
-## API URL
-- Development backend API: `http://localhost:8080/api`
-- Production frontend API base: `'/api'`
+## Project Live URL
+- https://customer-relationship-mgmt.netlify.app/
 
 ## Deployment Notes
 - Externalize production database credentials.
