@@ -103,7 +103,6 @@ This project is deployed across three platforms:
   - `CORS_ALLOWED_ORIGINS` — comma-separated list of allowed frontend origins
   - `PORT` — assigned by Render (defaults to `8080` if unset)
 - The backend listens on the `PORT` environment variable via `server.port=${PORT:8080}`.
-- Live URL: https://crm-backend-hdiu.onrender.com/api
 
 ### Database — Railway
 - The MySQL database is provisioned on Railway.
