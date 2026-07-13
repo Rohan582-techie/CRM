@@ -81,9 +81,41 @@ npm start
 - Frontend: `http://localhost:4200/`
 
 ## Project Live URL
-- https://customer-relationship-mgmt.netlify.app/
+- Frontend: https://customer-relationship-mgmt.netlify.app/
+- Backend API: https://crm-backend-hdiu.onrender.com/api
 
-## Deployment Notes
+## Deployment
+
+This project is deployed across three platforms:
+
+### Frontend — Netlify
+- The Angular frontend is built using `npm run build`, which outputs to `dist/frontend`.
+- `frontend/netlify.toml` configures the build command, publish directory, and SPA redirect rules.
+- Netlify hosts the static Angular build.
+- Live URL: https://customer-relationship-mgmt.netlify.app/
+
+### Backend — Render
+- The Spring Boot backend is deployed on Render as a web service.
+- `backend/Dockerfile` builds the application using Maven and runs it with a lightweight JRE.
+- Production environment variables are injected at runtime:
+  - `MYSQL_URL` — database JDBC URL
+  - `MYSQL_USER` — database username
+  - `MYSQL_PASSWORD` — database password
+  - `CORS_ALLOWED_ORIGINS` — comma-separated list of allowed frontend origins
+  - `PORT` — assigned by Render (defaults to `8080` if unset)
+- The backend listens on the `PORT` environment variable via `server.port=${PORT:8080}`.
+- Live URL: https://crm-backend-hdiu.onrender.com/api
+
+### Database — Railway
+- The MySQL database is provisioned on Railway.
+- Render injects the Railway database connection string as `MYSQL_URL`, along with credentials.
+- Spring Boot reads these values from environment variables in `application.properties`.
+
+### CORS Configuration
+- CORS is handled by `CorsConfig.java`, which reads allowed origins from the `CORS_ALLOWED_ORIGINS` environment variable.
+- This allows the Netlify frontend to communicate with the Render backend without CORS errors.
+
+### Deployment Notes
 - Externalize production database credentials.
 - Add a Spring production profile and `application-prod.properties`.
 - Update CORS origins for final production hosting.
