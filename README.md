@@ -89,9 +89,6 @@ npm start
 - Add a Spring production profile and `application-prod.properties`.
 - Update CORS origins for final production hosting.
 
-## Screenshots
-Add UI screenshots in `docs/screenshots/` once available.
-
 ## Future Improvements
 - Add CI/CD pipelines for automated build and deploy
 - Add production profile and externalized environment variables
