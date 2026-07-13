@@ -1,0 +1,885 @@
+/* Global Styles for Customer Lead CRM */
+@import '@angular/material/prebuilt-themes/indigo-pink.css';
+
+:root {
+  /* Data-Dense Dashboard Style (Dark Mode OLED default) */
+  --color-primary: #0F172A;
+  --color-secondary: #1E293B;
+  --color-cta: #22C55E;
+  --color-background: #020617;
+  --color-surface: #1E293B;
+  --color-text: #F8FAFC;
+  --color-text-muted: #94A3B8;
+  --color-border: #334155;
+
+  /* Priority Colors */
+  --color-hot: #EF4444;
+  --color-warm: #F59E0B;
+  --color-cold: #3B82F6;
+  --color-not-customer: #6B7280;
+
+  /* Status Colors */
+  --color-new: #8B5CF6;
+  --color-contacted: #06B6D4;
+  --color-interested: #22C55E;
+  --color-follow-up: #F59E0B;
+  --color-visit-scheduled: #EC4899;
+  --color-negotiation: #F97316;
+  --color-closed-won: #10B981;
+  --color-closed-lost: #EF4444;
+  --color-not-interested: #6B7280;
+
+  /* Spacing Scale */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --space-3xl: 64px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.6);
+  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.7);
+
+  /* Radii */
+  --radius-btn: 8px;
+  --radius-card: 12px;
+  --radius-modal: 16px;
+
+  /* Transitions */
+  --transition-normal: all 200ms ease;
+
+  /* ===== MDC CSS Custom Properties (Dark Mode default) ===== */
+
+  /* -- Core MDC Theme Tokens -- */
+  --mdc-theme-primary: var(--color-cta);
+  --mdc-theme-on-primary: #ffffff;
+  --mdc-theme-secondary: var(--color-cta);
+  --mdc-theme-on-secondary: #ffffff;
+  --mdc-theme-surface: var(--color-surface);
+  --mdc-theme-on-surface: var(--color-text);
+  --mdc-theme-background: var(--color-background);
+  --mdc-theme-on-background: var(--color-text);
+  --mdc-theme-error: var(--color-hot);
+  --mdc-theme-on-error: #ffffff;
+  --mdc-theme-text-primary-on-background: var(--color-text);
+  --mdc-theme-text-secondary-on-background: var(--color-text-muted);
+  --mdc-theme-text-hint-on-background: var(--color-text-muted);
+  --mdc-theme-text-disabled-on-background: var(--color-border);
+  --mdc-theme-text-icon-on-background: var(--color-text-muted);
+
+  /* -- Card (elevated) -- */
+  --mdc-elevated-card-container-color: var(--color-surface);
+  --mdc-elevated-card-container-elevation: 4;
+  --mdc-elevated-card-container-shape: var(--radius-card);
+
+  /* -- Button (text) -- */
+  --mdc-text-button-label-text-color: var(--color-text-muted);
+  --mdc-text-button-hover-state-layer-color: rgba(255, 255, 255, 0.08);
+  --mdc-text-button-focus-state-layer-color: rgba(255, 255, 255, 0.12);
+
+  /* -- Button (raised / protected) -- */
+  --mdc-protected-button-container-color: var(--color-cta);
+  --mdc-protected-button-container-elevation: 0;
+  --mdc-protected-button-label-text-color: #ffffff;
+
+  /* -- Button (stroked / outlined) -- */
+  --mdc-outlined-button-outline-color: var(--color-border);
+  --mdc-outlined-button-label-text-color: var(--color-text-muted);
+  --mdc-outlined-button-hover-outline-color: var(--color-cta);
+
+  /* -- Icon Button -- */
+  --mdc-icon-button-icon-color: var(--color-text-muted);
+
+  /* -- Form Field (outlined text field) -- */
+  --mdc-text-field-container-color: transparent;
+  --mdc-text-field-outline-color: var(--color-border);
+  --mdc-text-field-hover-outline-color: var(--color-text-muted);
+  --mdc-text-field-focused-outline-color: var(--color-cta);
+  --mdc-text-field-label-text-color: var(--color-text-muted);
+  --mdc-text-field-focused-label-text-color: var(--color-cta);
+  --mdc-text-field-input-text-color: var(--color-text);
+  --mdc-text-field-disabled-container-color: transparent;
+  --mdc-text-field-disabled-label-text-color: var(--color-border);
+  --mdc-text-field-disabled-input-text-color: var(--color-border);
+  --mdc-text-field-caret-color: var(--color-cta);
+  --mdc-text-field-label-text-font: 'Plus Jakarta Sans', sans-serif;
+  --mdc-text-field-input-text-font: 'Plus Jakarta Sans', sans-serif;
+
+  /* -- Select -- */
+  --mdc-select-selected-text-color: var(--color-text);
+  --mdc-select-dropdown-icon-color: var(--color-text-muted);
+  --mdc-select-focused-dropdown-icon-color: var(--color-cta);
+  --mdc-select-selected-label-text-color: var(--color-text-muted);
+  --mdc-select-selected-label-text-font: 'Plus Jakarta Sans', sans-serif;
+  --mdc-select-outlined-outline-color: var(--color-border);
+  --mdc-select-hover-outline-color: var(--color-text-muted);
+  --mdc-select-focused-outline-color: var(--color-cta);
+
+  /* -- Dialog -- */
+  --mdc-dialog-container-color: var(--color-secondary);
+  --mdc-dialog-container-elevation: 24;
+  --mdc-dialog-container-shape: var(--radius-modal);
+  --mdc-dialog-subhead-color: var(--color-text);
+  --mdc-dialog-subhead-font: 'Fira Code', monospace;
+  --mdc-dialog-supporting-text-color: var(--color-text-muted);
+  --mdc-dialog-supporting-text-font: 'Plus Jakarta Sans', sans-serif;
+  --mdc-dialog-with-divider-divider-color: var(--color-border);
+
+  /* -- Data Table -- */
+  --mdc-data-table-container-color: transparent;
+  --mdc-data-table-header-cell-text-color: var(--color-text-muted);
+  --mdc-data-table-cell-text-color: var(--color-text);
+  --mdc-data-table-row-hover-color: rgba(255, 255, 255, 0.05);
+  --mdc-data-table-divider-color: var(--color-border);
+  --mdc-data-table-header-cell-font: 'Fira Code', monospace;
+  --mdc-data-table-cell-font: 'Plus Jakarta Sans', sans-serif;
+
+  /* -- Paginator -- */
+  --mat-mdc-paginator-container-color: transparent;
+  --mat-mdc-paginator-container-text-color: var(--color-text);
+  --mat-mdc-paginator-enabled-icon-color: var(--color-text-muted);
+  --mat-mdc-paginator-disabled-icon-color: var(--color-border);
+
+  /* -- Tabs -- */
+  --mdc-tab-color: var(--color-text-muted);
+  --mdc-tab-active-indicator-color: var(--color-cta);
+  --mdc-tab-indicator-active-indicator-color: var(--color-cta);
+  --mdc-secondary-navigation-tab-container-color: transparent;
+
+  /* -- Progress Spinner -- */
+  --mdc-circular-progress-active-indicator-color: var(--color-cta);
+
+  /* -- Tooltip -- */
+  --mdc-plain-tooltip-container-color: var(--color-secondary);
+  --mdc-plain-tooltip-supporting-text-color: var(--color-text);
+  --mdc-plain-tooltip-supporting-text-font: 'Plus Jakarta Sans', sans-serif;
+
+  /* -- List (nav list / sidebar) -- */
+  --mdc-list-list-item-label-text-color: var(--color-text-muted);
+  --mdc-list-list-item-label-text-font: 'Plus Jakarta Sans', sans-serif;
+  --mdc-list-list-item-hover-state-layer-color: rgba(255, 255, 255, 0.08);
+  --mdc-list-list-item-focus-state-layer-color: rgba(255, 255, 255, 0.12);
+  --mdc-list-list-item-leading-icon-color: var(--color-text-muted);
+  --mdc-list-list-item-trailing-icon-color: var(--color-text-muted);
+  --mdc-list-list-item-hover-label-text-color: var(--color-text);
+  --mdc-list-list-item-focus-label-text-color: var(--color-text);
+  --mdc-list-list-item-container-color: transparent;
+
+  /* -- Menu -- */
+  --mdc-menu-container-color: var(--color-secondary);
+  --mdc-menu-container-elevation: 4;
+  --mdc-menu-list-item-hover-state-layer-color: rgba(255, 255, 255, 0.08);
+  --mdc-menu-list-item-focus-state-layer-color: rgba(255, 255, 255, 0.12);
+  --mdc-menu-list-item-label-text-color: var(--color-text);
+  --mdc-menu-list-item-label-text-font: 'Plus Jakarta Sans', sans-serif;
+
+  /* -- Snackbar (toast fallback) -- */
+  --mdc-snackbar-container-color: var(--color-secondary);
+  --mdc-snackbar-supporting-text-color: var(--color-text);
+  --mat-mdc-snack-bar-button-color: var(--color-cta);
+}
+
+[data-theme="light"] {
+  --color-primary: #0F172A;
+  --color-secondary: #F1F5F9;
+  --color-surface: #FFFFFF;
+  --color-cta: #22C55E;
+  --color-background: #F8FAFC;
+  --color-text: #0F172A;
+  --color-text-muted: #475569;
+  --color-border: #E2E8F0;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.15);
+
+  /* ===== MDC CSS Custom Properties (Light Mode) ===== */
+
+  /* Core MDC Theme */
+  --mdc-theme-surface: var(--color-surface);
+  --mdc-theme-on-surface: var(--color-text);
+  --mdc-theme-background: var(--color-background);
+  --mdc-theme-on-background: var(--color-text);
+  --mdc-theme-text-primary-on-background: var(--color-text);
+  --mdc-theme-text-secondary-on-background: var(--color-text-muted);
+  --mdc-theme-text-hint-on-background: var(--color-text-muted);
+  --mdc-theme-text-disabled-on-background: var(--color-border);
+  --mdc-theme-text-icon-on-background: var(--color-text-muted);
+
+  /* Card */
+  --mdc-elevated-card-container-color: var(--color-surface);
+  --mdc-elevated-card-container-elevation: 2;
+
+  /* Button */
+  --mdc-text-button-label-text-color: var(--color-text-muted);
+  --mdc-text-button-hover-state-layer-color: rgba(0, 0, 0, 0.04);
+  --mdc-text-button-focus-state-layer-color: rgba(0, 0, 0, 0.12);
+  --mdc-protected-button-container-color: var(--color-cta);
+  --mdc-protected-button-label-text-color: #ffffff;
+  --mdc-outlined-button-outline-color: var(--color-border);
+  --mdc-outlined-button-label-text-color: var(--color-text-muted);
+  --mdc-outlined-button-hover-outline-color: var(--color-cta);
+  --mdc-icon-button-icon-color: var(--color-text-muted);
+
+  /* Form Field */
+  --mdc-text-field-outline-color: var(--color-border);
+  --mdc-text-field-hover-outline-color: var(--color-text-muted);
+  --mdc-text-field-focused-outline-color: var(--color-cta);
+  --mdc-text-field-label-text-color: var(--color-text-muted);
+  --mdc-text-field-focused-label-text-color: var(--color-cta);
+  --mdc-text-field-input-text-color: var(--color-text);
+  --mdc-text-field-disabled-label-text-color: var(--color-border);
+  --mdc-text-field-disabled-input-text-color: var(--color-border);
+  --mdc-text-field-caret-color: var(--color-cta);
+
+  /* Select */
+  --mdc-select-selected-text-color: var(--color-text);
+  --mdc-select-dropdown-icon-color: var(--color-text-muted);
+  --mdc-select-focused-dropdown-icon-color: var(--color-cta);
+  --mdc-select-selected-label-text-color: var(--color-text-muted);
+  --mdc-select-outlined-outline-color: var(--color-border);
+  --mdc-select-hover-outline-color: var(--color-text-muted);
+  --mdc-select-focused-outline-color: var(--color-cta);
+
+  /* Dialog */
+  --mdc-dialog-container-color: var(--color-surface);
+  --mdc-dialog-with-divider-divider-color: var(--color-border);
+  --mdc-dialog-subhead-color: var(--color-text);
+  --mdc-dialog-supporting-text-color: var(--color-text-muted);
+
+  /* Table */
+  --mdc-data-table-row-hover-color: rgba(0, 0, 0, 0.02);
+
+  /* Paginator */
+  --mat-mdc-paginator-container-text-color: var(--color-text);
+  --mat-mdc-paginator-enabled-icon-color: var(--color-text-muted);
+  --mat-mdc-paginator-disabled-icon-color: var(--color-border);
+
+  /* Tooltip */
+  --mdc-plain-tooltip-container-color: var(--color-text);
+  --mdc-plain-tooltip-supporting-text-color: var(--color-surface);
+
+  /* List */
+  --mdc-list-list-item-label-text-color: var(--color-text-muted);
+  --mdc-list-list-item-hover-state-layer-color: rgba(0, 0, 0, 0.04);
+  --mdc-list-list-item-focus-state-layer-color: rgba(0, 0, 0, 0.12);
+  --mdc-list-list-item-leading-icon-color: var(--color-text-muted);
+  --mdc-list-list-item-trailing-icon-color: var(--color-text-muted);
+  --mdc-list-list-item-hover-label-text-color: var(--color-text);
+  --mdc-list-list-item-focus-label-text-color: var(--color-text);
+
+  /* Menu */
+  --mdc-menu-container-color: var(--color-surface);
+  --mdc-menu-list-item-hover-state-layer-color: rgba(0, 0, 0, 0.04);
+  --mdc-menu-list-item-focus-state-layer-color: rgba(0, 0, 0, 0.12);
+  --mdc-menu-list-item-label-text-color: var(--color-text);
+
+  /* Snackbar */
+  --mdc-snackbar-container-color: var(--color-secondary);
+  --mdc-snackbar-supporting-text-color: var(--color-text);
+}
+
+body {
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background-color: var(--color-background) !important;
+  color: var(--color-text) !important;
+}
+
+h1, h2, h3, h4, h5, h6, .brand, .metric {
+  font-family: 'Fira Code', monospace;
+  font-weight: 600;
+  margin: 0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.clickable { cursor: pointer; }
+
+.btn-primary {
+  background: var(--color-cta);
+  color: white;
+  padding: 12px 24px;
+  border-radius: var(--radius-btn);
+  font-weight: 600;
+  transition: var(--transition-normal);
+  cursor: pointer;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.btn-primary:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.card {
+  background: var(--color-secondary);
+  border-radius: var(--radius-card);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-md);
+  transition: var(--transition-normal);
+}
+[data-theme="light"] .card {
+  background: var(--color-surface);
+}
+
+.d-flex { display: flex; }
+.flex-column { flex-direction: column; }
+.align-items-center { align-items: center; }
+.justify-content-between { justify-content: space-between; }
+.gap-sm { gap: var(--space-sm); }
+.gap-md { gap: var(--space-md); }
+.gap-lg { gap: var(--space-lg); }
+
+/* ============================================================= */
+/* MATERIAL COMPONENT OVERRIDES (replaces indigo-pink.css)        */
+/* ============================================================= */
+
+/* ------ Sidenav / Drawer (legacy) ------ */
+.mat-drawer-container {
+  background: var(--color-background) !important;
+  color: var(--color-text) !important;
+}
+.mat-drawer {
+  background: var(--color-secondary) !important;
+  color: var(--color-text) !important;
+}
+.mat-drawer-inner-container {
+  background: var(--color-secondary) !important;
+  color: var(--color-text) !important;
+}
+
+/* ------ Toolbar (header) ------ */
+.mat-toolbar {
+  background: var(--color-secondary) !important;
+  color: var(--color-text) !important;
+}
+
+/* ------ Nav List / Sidebar ------ */
+.mat-mdc-nav-list,
+.mat-mdc-list-base,
+.mat-mdc-list-item,
+.mdc-list-item {
+  background: transparent !important;
+}
+.mat-mdc-list-item,
+.mdc-list-item__content,
+.mat-mdc-list-item-title,
+.mat-mdc-list-item-unscoped-content {
+  color: var(--color-text-muted) !important;
+}
+.mat-mdc-list-item:hover,
+.mdc-list-item:hover {
+  color: var(--color-text) !important;
+}
+.mat-mdc-list-item:focus,
+.mdc-list-item:focus {
+  color: var(--color-text) !important;
+}
+.mat-mdc-list-item-icon {
+  color: var(--color-text-muted) !important;
+}
+
+/* ------ Menu ------ */
+.mat-mdc-menu-panel {
+  background: var(--color-secondary) !important;
+}
+.mat-mdc-menu-content {
+  background: transparent !important;
+}
+.mat-mdc-menu-item {
+  color: var(--color-text) !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+}
+.mat-mdc-menu-item:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+[data-theme="light"] .mat-mdc-menu-item:hover {
+  background: rgba(0, 0, 0, 0.04) !important;
+}
+.mat-mdc-menu-item .mat-icon {
+  color: var(--color-text-muted) !important;
+}
+
+/* ------ Card (MDC) ------ */
+.mat-mdc-card,
+.mdc-card {
+  background: var(--color-secondary) !important;
+  color: var(--color-text) !important;
+  border-radius: var(--radius-card) !important;
+  box-shadow: var(--shadow-md) !important;
+}
+[data-theme="light"] .mat-mdc-card,
+[data-theme="light"] .mdc-card {
+  background: var(--color-surface) !important;
+}
+.mat-mdc-card-title,
+.mat-mdc-card-header-text {
+  color: var(--color-text) !important;
+  font-family: 'Fira Code', monospace !important;
+}
+.mat-mdc-card-content {
+  color: var(--color-text-muted) !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+}
+
+/* ------ Button (all variants) ------ */
+.mat-mdc-button,
+.mat-mdc-unelevated-button,
+.mat-mdc-raised-button,
+.mat-mdc-outlined-button,
+.mat-mdc-icon-button {
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+}
+
+/* Text button */
+.mat-mdc-button {
+  color: var(--color-text-muted) !important;
+}
+.mat-mdc-button:hover {
+  color: var(--color-text) !important;
+}
+
+/* Raised button */
+.mat-mdc-raised-button,
+.mat-mdc-unelevated-button {
+  background: var(--color-cta) !important;
+  color: #ffffff !important;
+}
+.mat-mdc-raised-button:hover,
+.mat-mdc-unelevated-button:hover {
+  opacity: 0.9 !important;
+}
+
+/* Stroked button */
+.mat-mdc-outlined-button {
+  color: var(--color-text-muted) !important;
+  border-color: var(--color-border) !important;
+}
+.mat-mdc-outlined-button:hover {
+  border-color: var(--color-text-muted) !important;
+}
+
+/* Icon button */
+.mat-mdc-icon-button {
+  color: var(--color-text-muted) !important;
+}
+.mat-mdc-icon-button:hover {
+  color: var(--color-text) !important;
+}
+
+.mat-mdc-button[disabled],
+.mat-mdc-raised-button[disabled],
+.mat-mdc-unelevated-button[disabled],
+.mat-mdc-outlined-button[disabled],
+.mat-mdc-icon-button[disabled] {
+  opacity: 0.4 !important;
+  cursor: not-allowed !important;
+}
+
+/* ------ Form Field (MDC) ------ */
+.mat-mdc-form-field {
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+}
+.mat-mdc-text-field-wrapper,
+.mdc-text-field,
+.mdc-text-field--outlined {
+  background: transparent !important;
+}
+.mdc-text-field--outlined .mdc-text-field__input {
+  color: var(--color-text) !important;
+  caret-color: var(--color-cta) !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+}
+.mdc-text-field .mdc-floating-label {
+  color: var(--color-text-muted) !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+}
+.mdc-text-field--focused .mdc-floating-label {
+  color: var(--color-cta) !important;
+}
+.mdc-notched-outline__leading,
+.mdc-notched-outline__notch,
+.mdc-notched-outline__trailing {
+  border-color: var(--color-border) !important;
+}
+.mdc-text-field--focused .mdc-notched-outline__leading,
+.mdc-text-field--focused .mdc-notched-outline__notch,
+.mdc-text-field--focused .mdc-notched-outline__trailing {
+  border-color: var(--color-cta) !important;
+}
+.mdc-text-field--hovered .mdc-notched-outline__leading,
+.mdc-text-field--hovered .mdc-notched-outline__notch,
+.mdc-text-field--hovered .mdc-notched-outline__trailing {
+  border-color: var(--color-text-muted) !important;
+}
+.mat-mdc-form-field-error,
+.mat-mdc-error {
+  color: var(--color-hot) !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+}
+.mat-mdc-form-field-hint {
+  color: var(--color-text-muted) !important;
+}
+.mat-mdc-form-field-icon-suffix,
+.mat-mdc-form-field-icon-prefix {
+  color: var(--color-text-muted) !important;
+}
+
+/* Input element inside form field */
+.mat-input-element {
+  caret-color: var(--color-cta) !important;
+  color: var(--color-text) !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+}
+.mat-input-element::placeholder {
+  color: var(--color-text-muted) !important;
+}
+
+/* ------ Select (MDC) ------ */
+.mat-mdc-select {
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+}
+.mat-mdc-select-trigger {
+  color: var(--color-text) !important;
+}
+.mat-mdc-select-value {
+  color: var(--color-text) !important;
+}
+.mat-mdc-select-placeholder {
+  color: var(--color-text-muted) !important;
+}
+.mat-mdc-select-arrow {
+  color: var(--color-text-muted) !important;
+}
+.mat-mdc-select-panel {
+  background: var(--color-secondary) !important;
+}
+[data-theme="light"] .mat-mdc-select-panel {
+  background: var(--color-surface) !important;
+}
+.mat-mdc-option {
+  color: var(--color-text) !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+}
+.mat-mdc-option:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+[data-theme="light"] .mat-mdc-option:hover {
+  background: rgba(0, 0, 0, 0.04) !important;
+}
+.mat-mdc-option.mat-mdc-option-active {
+  background: rgba(255, 255, 255, 0.12) !important;
+}
+[data-theme="light"] .mat-mdc-option.mat-mdc-option-active {
+  background: rgba(0, 0, 0, 0.12) !important;
+}
+.mat-primary .mat-mdc-option.mdc-list-item--selected {
+  color: var(--color-cta) !important;
+}
+
+/* ------ Dialog (MDC) ------ */
+.mat-mdc-dialog-container,
+.mat-mdc-dialog-surface,
+.mdc-dialog__surface {
+  background: var(--color-secondary) !important;
+  border-radius: var(--radius-modal) !important;
+}
+[data-theme="light"] .mat-mdc-dialog-container,
+[data-theme="light"] .mat-mdc-dialog-surface,
+[data-theme="light"] .mdc-dialog__surface {
+  background: var(--color-surface) !important;
+}
+.mat-mdc-dialog-title,
+.mdc-dialog__title {
+  color: var(--color-text) !important;
+  font-family: 'Fira Code', monospace !important;
+}
+.mat-mdc-dialog-content,
+.mdc-dialog__content {
+  color: var(--color-text-muted) !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+}
+.mat-mdc-dialog-actions,
+.mdc-dialog__actions {
+  border-top-color: var(--color-border) !important;
+}
+.mat-mdc-dialog-container .mdc-dialog__title + .mdc-dialog__content {
+  padding-top: 0 !important;
+}
+
+/* Dialog Overlay & Backdrop */
+.cdk-overlay-dark-backdrop {
+  background: rgba(0, 0, 0, 0.6) !important;
+}
+.mat-mdc-dialog-content {
+  max-height: 70vh !important;
+  overflow-y: auto !important;
+}
+.mdc-dialog__actions {
+  padding: 16px 24px !important;
+  border-top: 1px solid var(--color-border) !important;
+}
+
+/* ------ Table (MDC) ------ */
+.mat-mdc-table,
+.mdc-data-table {
+  background: transparent !important;
+}
+/* Override MDC hardcoded text colors */
+.mat-mdc-table .mdc-data-table__header-cell,
+.mat-mdc-header-cell {
+  color: var(--color-text-muted) !important;
+  font-family: 'Fira Code', monospace !important;
+  border-bottom: 1px solid var(--color-border) !important;
+}
+.mat-mdc-table .mdc-data-table__cell,
+.mat-mdc-cell {
+  color: var(--color-text) !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  border-bottom: 1px solid var(--color-border) !important;
+}
+.mat-mdc-row:hover,
+.mdc-data-table__row:hover {
+  background: rgba(255, 255, 255, 0.05) !important;
+}
+[data-theme="light"] .mat-mdc-row:hover,
+[data-theme="light"] .mdc-data-table__row:hover {
+  background: rgba(0, 0, 0, 0.02) !important;
+}
+.mat-mdc-no-data-row {
+  color: var(--color-text-muted) !important;
+}
+
+/* Sort header */
+.mat-mdc-header-cell .mat-sort-header-arrow {
+  color: var(--color-text-muted) !important;
+}
+
+/* ------ Paginator (MDC) ------ */
+.mat-mdc-paginator {
+  background: transparent !important;
+}
+.mat-mdc-paginator-container {
+  background: transparent !important;
+}
+.mat-mdc-paginator,
+.mat-mdc-paginator-range-label,
+.mat-mdc-paginator-page-size-label,
+.mat-mdc-paginator-selector-label {
+  color: var(--color-text) !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+}
+.mat-mdc-paginator-navigation-first,
+.mat-mdc-paginator-navigation-previous,
+.mat-mdc-paginator-navigation-next,
+.mat-mdc-paginator-navigation-last {
+  color: var(--color-text-muted) !important;
+}
+.mat-mdc-paginator-navigation-first:hover,
+.mat-mdc-paginator-navigation-previous:hover,
+.mat-mdc-paginator-navigation-next:hover,
+.mat-mdc-paginator-navigation-last:hover {
+  color: var(--color-text) !important;
+}
+.mat-mdc-paginator-navigation-first[disabled],
+.mat-mdc-paginator-navigation-previous[disabled],
+.mat-mdc-paginator-navigation-next[disabled],
+.mat-mdc-paginator-navigation-last[disabled] {
+  color: var(--color-border) !important;
+}
+
+/* ------ Tabs (MDC) ------ */
+.mat-mdc-tab-group {
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+}
+.mat-mdc-tab,
+.mdc-tab {
+  background: transparent !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+}
+.mat-mdc-tab .mdc-tab__text-label,
+.mdc-tab__text-label {
+  color: var(--color-text-muted) !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+}
+.mat-mdc-tab.mdc-tab--active .mdc-tab__text-label,
+.mdc-tab--active .mdc-tab__text-label {
+  color: var(--color-cta) !important;
+}
+.mat-mdc-tab .mdc-tab-indicator__content--underline,
+.mdc-tab-indicator__content--underline {
+  border-color: var(--color-cta) !important;
+}
+.mat-mdc-tab-body {
+  background: transparent !important;
+}
+.mat-mdc-tab-body-content {
+  color: var(--color-text) !important;
+}
+
+/* ------ Expansion Panel (legacy) ------ */
+.mat-accordion {
+  background: transparent !important;
+}
+.mat-expansion-panel {
+  background: var(--color-secondary) !important;
+  color: var(--color-text) !important;
+  border-radius: var(--radius-card) !important;
+  margin-bottom: var(--space-sm) !important;
+}
+[data-theme="light"] .mat-expansion-panel {
+  background: var(--color-surface) !important;
+}
+.mat-expansion-panel-header {
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+}
+.mat-expansion-panel-header-title {
+  color: var(--color-text) !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+}
+.mat-expansion-panel-header-description {
+  color: var(--color-text-muted) !important;
+}
+.mat-expansion-panel-content,
+.mat-expansion-panel-body {
+  color: var(--color-text-muted) !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+}
+.mat-expansion-panel:not(.mat-expanded) .mat-expansion-panel-header:hover {
+  background: rgba(255, 255, 255, 0.02) !important;
+}
+[data-theme="light"] .mat-expansion-panel:not(.mat-expanded) .mat-expansion-panel-header:hover {
+  background: rgba(0, 0, 0, 0.02) !important;
+}
+
+/* ------ Progress Spinner (MDC) ------ */
+.mat-mdc-spinner,
+.mdc-circular-progress {
+  --mdc-circular-progress-active-indicator-color: var(--color-cta);
+}
+
+/* ------ Datepicker (legacy) ------ */
+.mat-datepicker-content {
+  background: var(--color-secondary) !important;
+  border-radius: var(--radius-card) !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+[data-theme="light"] .mat-datepicker-content {
+  background: var(--color-surface) !important;
+}
+.mat-calendar {
+  background: transparent !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+}
+.mat-calendar-table-header,
+.mat-calendar-table-header-divider {
+  color: var(--color-text-muted) !important;
+}
+.mat-calendar-body-label {
+  color: var(--color-text) !important;
+}
+.mat-calendar-body-cell-content {
+  color: var(--color-text) !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+}
+.mat-calendar-body-cell-content.mat-calendar-body-today {
+  border-color: var(--color-cta) !important;
+}
+.mat-calendar-body-cell-content.mat-calendar-body-selected {
+  background: var(--color-cta) !important;
+  color: #ffffff !important;
+}
+.mat-calendar-body-disabled .mat-calendar-body-cell-content {
+  color: var(--color-border) !important;
+}
+.mat-calendar-period-button {
+  color: var(--color-text) !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+}
+.mat-calendar-arrow {
+  fill: var(--color-text-muted) !important;
+}
+.mat-datepicker-toggle {
+  color: var(--color-text-muted) !important;
+}
+.mat-datepicker-toggle:hover {
+  color: var(--color-text) !important;
+}
+
+/* ------ Tooltip (MDC) ------ */
+.mat-mdc-tooltip,
+.mdc-tooltip {
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+}
+.mat-mdc-tooltip-panel,
+.mdc-tooltip__surface {
+  background: var(--color-secondary) !important;
+  color: var(--color-text) !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+}
+[data-theme="light"] .mat-mdc-tooltip-panel,
+[data-theme="light"] .mdc-tooltip__surface {
+  background: var(--color-text) !important;
+  color: var(--color-surface) !important;
+}
+
+/* ------ Divider (legacy) ------ */
+.mat-divider {
+  border-top-color: var(--color-border) !important;
+}
+.mat-divider-vertical {
+  border-right-color: var(--color-border) !important;
+}
+
+/* ------ Icon ------ */
+.mat-icon {
+  color: inherit !important;
+}
+.mat-icon-button .mat-icon {
+  color: var(--color-text-muted) !important;
+}
+.mat-icon-button:hover .mat-icon {
+  color: var(--color-text) !important;
+}
+
+/* ------ Mat Error (form validation) ------ */
+mat-error,
+.mat-mdc-form-field-error {
+  color: var(--color-hot) !important;
+  font-size: 12px !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+}
+
+/* ------ Snackbar / Toast overlay (Material, if used) ------ */
+.mat-mdc-snack-bar-container {
+  background: var(--color-secondary) !important;
+  color: var(--color-text) !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+}
+[data-theme="light"] .mat-mdc-snack-bar-container {
+  background: var(--color-surface) !important;
+}
+
+/* ------ Scrollbar styling (global) ------ */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-muted);
+}

@@ -1,0 +1,51 @@
+# Node artifacts
+/frontend/node_modules/
+/frontend/dist/
+/frontend/.angular/
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Angular build artifacts
+/frontend/.cache
+/frontend/.sass-cache
+
+# Maven / Java build artifacts
+/backend/target/
+**/target/
+*.log
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+
+# IDEs and editors
+.idea/
+*.iml
+*.ipr
+*.iws
+/.project
+/.classpath
+/.factorypath
+/.settings/
+.metadata/
+.vscode/*
+!.vscode/settings.json
+!.vscode/launch.json
+!.vscode/tasks.json
+!.vscode/extensions.json
+
+# Local environment files
+.agent/
+.env
+.env.*
+*.local
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Misc
+coverage/
+build/

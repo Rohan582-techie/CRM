@@ -1,0 +1,93 @@
+{
+  "info": {
+    "name": "Customer Lead CRM",
+    "description": "API endpoints for the Customer Lead CRM System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"admin123\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/auth/login",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "auth", "login"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Dashboard",
+      "item": [
+        {
+          "name": "Get Summary",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/dashboard/summary",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "dashboard", "summary"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Lead Types",
+      "item": [
+        {
+          "name": "List All",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "http://localhost:8080/api/lead-types", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "lead-types"] }
+          }
+        },
+        {
+          "name": "Create",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"New Type\",\n  \"description\": \"Description\",\n  \"isActive\": true\n}" },
+            "url": { "raw": "http://localhost:8080/api/lead-types", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "lead-types"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Customer Leads",
+      "item": [
+        {
+          "name": "List Paginated",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "http://localhost:8080/api/leads?page=0&size=20", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "leads"], "query": [{ "key": "page", "value": "0" }, { "key": "size", "value": "20" }] }
+          }
+        },
+        {
+          "name": "Search",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "http://localhost:8080/api/leads/search?q=test&status=NEW", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "leads", "search"], "query": [{ "key": "q", "value": "test" }, { "key": "status", "value": "NEW" }] }
+          }
+        }
+      ]
+    }
+  ]
+}
